@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://rkpgfo3spn6n"]
+
+[ext_resource type="PackedScene" uid="uid://cbrtv7ca00ds5" path="res://models/paimeng_dance.glb" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qpmtx"]
+sky_top_color = Color(0.368627, 0.592157, 0.854902, 1)
+sky_horizon_color = Color(0.811765, 0.905882, 0.980392, 1)
+ground_bottom_color = Color(0.172549, 0.156863, 0.168627, 1)
+ground_horizon_color = Color(0.364706, 0.352941, 0.384314, 1)
+
+[sub_resource type="Sky" id="Sky_3v5w8"]
+sky_material = SubResource("ProceduralSkyMaterial_qpmtx")
+
+[sub_resource type="Environment" id="Environment_v4yyj"]
+background_mode = 2
+sky = SubResource("Sky_3v5w8")
+ambient_light_source = 2
+ambient_light_energy = 0.35
+tonemap_mode = 2
+tonemap_exposure = 0.9
+
+[node name="Node3D" type="Node3D" unique_id=752070221]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_v4yyj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 2, 0)
+shadow_enabled = true
+light_energy = 1.2
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.258819, 0.330366, -0.907673, 0, 0.939693, 0.34202, 0.965926, -0.0885213, 0.24321, 0, 1, 0)
+light_color = Color(0.839216, 0.886275, 1, 1)
+light_energy = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.997564, 0, -0.0697565, 0.012127, 0.984808, 0.173225, 0.0686967, -0.173648, 0.982409, 0.08, 0.46, 1.55)
+current = true
+fov = 27.0
+
+[node name="paimeng" parent="." unique_id=1655696442 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
