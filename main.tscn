@@ -43,6 +43,7 @@ transform = Transform3D(0.998254, 0, -0.059077, 0.000939, 0.999874, 0.015868, 0.
 current = true
 fov = 27.0
 transform_label_path = NodePath("../CanvasLayer/Panel/MarginContainer/TransformLabel")
+transform_panel_path = NodePath("../CanvasLayer/Panel")
 
 [node name="paimeng" parent="." unique_id=1655696442 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -50,6 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
+visible = false
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 396.0
@@ -70,3 +72,11 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "Camera Transform3D(...)"
+
+[node name="HintLabel" type="Label" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 156.0
+offset_right = 240.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 14
+text = "Press V to toggle camera matrix"

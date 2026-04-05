@@ -4,21 +4,29 @@ extends Camera3D
 @export var min_pitch := deg_to_rad(-80.0)
 @export var max_pitch := deg_to_rad(80.0)
 @export var transform_label_path: NodePath
+@export var transform_panel_path: NodePath
 
 var _dragging := false
 var _yaw := 0.0
 var _pitch := 0.0
 var _transform_label: Label
+var _transform_panel: CanvasItem
 
 
 func _ready() -> void:
 	_yaw = rotation.y
 	_pitch = rotation.x
 	_transform_label = get_node_or_null(transform_label_path) as Label
+	_transform_panel = get_node_or_null(transform_panel_path) as CanvasItem
 	_update_transform_label()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		if _transform_panel != null:
+			_transform_panel.visible = not _transform_panel.visible
+		return
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_dragging = event.pressed
 		return
