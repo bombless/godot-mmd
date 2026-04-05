@@ -42,6 +42,31 @@ script = ExtResource("2_y1l3h")
 transform = Transform3D(0.997564, 0, -0.0697565, 0.012127, 0.984808, 0.173225, 0.0686967, -0.173648, 0.982409, 0.08, 0.46, 1.55)
 current = true
 fov = 27.0
+transform_label_path = NodePath("../CanvasLayer/Panel/MarginContainer/TransformLabel")
 
 [node name="paimeng" parent="." unique_id=1655696442 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 396.0
+offset_bottom = 144.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TransformLabel" type="Label" parent="CanvasLayer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Camera Transform3D(...)"
