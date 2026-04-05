@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://rkpgfo3spn6n"]
+[gd_scene load_steps=7 format=3 uid="uid://rkpgfo3spn6n"]
 
 [ext_resource type="PackedScene" uid="uid://cbrtv7ca00ds5" path="res://models/paimeng_dance.glb" id="1_ig7tw"]
 [ext_resource type="Script" path="res://scripts/camera_drag_look.gd" id="2_y1l3h"]
+[ext_resource type="Script" path="res://scripts/main_scene.gd" id="3_jvta8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qpmtx"]
 sky_top_color = Color(0.368627, 0.592157, 0.854902, 1)
@@ -21,6 +22,7 @@ tonemap_mode = 2
 tonemap_exposure = 0.9
 
 [node name="Node3D" type="Node3D" unique_id=752070221]
+script = ExtResource("3_jvta8")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_v4yyj")
