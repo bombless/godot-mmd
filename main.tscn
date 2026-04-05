@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://rkpgfo3spn6n"]
+[gd_scene load_steps=6 format=3 uid="uid://rkpgfo3spn6n"]
 
 [ext_resource type="PackedScene" uid="uid://cbrtv7ca00ds5" path="res://models/paimeng_dance.glb" id="1_ig7tw"]
+[ext_resource type="Script" path="res://scripts/camera_drag_look.gd" id="2_y1l3h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qpmtx"]
 sky_top_color = Color(0.368627, 0.592157, 0.854902, 1)
@@ -35,6 +36,7 @@ light_color = Color(0.839216, 0.886275, 1, 1)
 light_energy = 0.2
 
 [node name="Camera3D" type="Camera3D" parent="."]
+script = ExtResource("2_y1l3h")
 transform = Transform3D(0.997564, 0, -0.0697565, 0.012127, 0.984808, 0.173225, 0.0686967, -0.173648, 0.982409, 0.08, 0.46, 1.55)
 current = true
 fov = 27.0
